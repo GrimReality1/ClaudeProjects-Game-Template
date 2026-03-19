@@ -1,0 +1,17 @@
+# OS files
+.DS_Store
+
+# Node modules (inside any subproject)
+node_modules/
+
+# Claude local cache/memory (not settings)
+.claude/memory/
+.claude/plans/
+.claude/worktrees/
+
+# Build artifacts
+dist/
+build/
+
+# Nested git repos (have their own remotes)
+work/*/

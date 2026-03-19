@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(open:*)",
+      "Bash(python3:*)",
+      "Bash(ls:*)",
+      "Bash(npm install:*)",
+      "Bash(npm run:*)",
+      "Bash(node --version)",
+      "Bash(npm --version)",
+      "Bash(node -e:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push origin main)",
+      "Bash(git status)",
+      "Bash(git log:*)",
+      "Bash(gh auth status)",
+      "Bash(gh repo create:*)",
+      "Bash(npm init -y)",
+      "WebSearch",
+      "mcp__mcp-registry__search_mcp_registry",
+      "mcp__Claude_Preview__preview_start"
+    ]
+  }
+}
