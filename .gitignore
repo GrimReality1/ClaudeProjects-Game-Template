@@ -13,5 +13,5 @@ node_modules/
 dist/
 build/
 
-# Nested git repos (have their own remotes)
-work/*/
+# Nested git repos (game code has its own remote)
+work/*/[game-name]code/

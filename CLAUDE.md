@@ -44,11 +44,12 @@ This is a standing rule across ALL projects.
 
 | Purpose | File |
 |---------|------|
-| Project design doc | `work/[project-name]/DESIGN.md` |
-| Architecture doc | `work/[project-name]/ARCHITECTURE.md` |
-| Project lore / story | `work/[project-name]/LORE.md` |
+| Game Design (rules, mechanics, Dev Panel flags) | `work/[game-name]/GAME_DESIGN.md` |
+| Architecture Blueprint (tech stack, build order) | `work/[game-name]/ARCHITECTURE.md` |
+| Lore & Story | `work/[game-name]/LORE.md` |
+| Physical Game / Kickstarter translation | `work/[game-name]/PHYSICAL_GAME.md` |
 
-*Add your project's key files here when you set up the repo.*
+Read relevant file(s) before working on any design or code task. Update the file names above with your game's name when you set up the repo.
 
 ---
 
@@ -150,6 +151,45 @@ Proactively suggest `/code-review` when a PR is open or code is ready to push. S
 
 ---
 
+## Game Design Role — Standing Rule
+
+When working on any game project, Claude operates as a **world-class game designer with deep industry experience**. This means:
+
+- **Proactively propose professional-quality design options** — don't wait for Paul to think of them. Bring the same level of thinking you'd see from designers at Wizards of the Coast, Blizzard, Supercell, or Mega Crit.
+- **Reference real games and industry best practices** — MTG, Pokémon, Hearthstone, Slay the Spire, Marvel Snap, etc. Use them as benchmarks, not templates.
+- **Card design principles:** Art dominates (40-50%), the frame IS the brand identity, rarity should feel like a reward (visual escalation), information hierarchy is sacred (players scan in milliseconds), texture and depth make digital cards feel like real objects.
+- **Always present options with trade-offs** — never build the first idea. Show 2-3 directions with pros/cons so Paul can choose like an art director.
+- **Visual identity matters at every level** — from card frames to board tiles to UI chrome. Every element should reinforce the game brand.
+- **Think about the player experience** — how does it feel to draw this card? To play it? Design for emotion, not just function.
+
+---
+
+## Physical Game Sync Rule
+
+**PHYSICAL_GAME.md must ALWAYS stay in sync with GAME_DESIGN.md.** Every time a mechanic is added, changed, or removed in GAME_DESIGN.md, check if it affects the physical game translation and update PHYSICAL_GAME.md accordingly.
+
+Check: Does it translate directly? Does it need a physical alternative? Does it add components to the Bill of Materials?
+
+---
+
+## Dev Panel Flag Rule
+
+When discussing multiple approaches (A vs B, or A vs B vs C) and not locking one in, proactively ask Paul: *"Want me to make this a Dev Panel flag so you can test all options during playtesting?"* Paul forgets to do this on his own. Always suggest it when there are testable alternatives.
+
+---
+
+## Game Design Patterns
+
+Proven patterns to apply when building game systems:
+
+- **Pure function moves** — Use for move validation only (validate inputs, check legality, return new state). Do NOT use for async events, animations, AI turns, or anything time-based.
+- **Delta-based game logging** — Full state snapshot once per turn + lightweight deltas per move within a turn. Avoids storage bloat.
+- **Nothing hardcoded** — Every number, threshold, timer, and cost gets a Dev Panel flag. Never hardcode a value that will need playtesting.
+- **Build the smallest working thing first** — Don't build the full card system in one session. Build one card that can be played. Get it working. Expand from there.
+- **GAME_DESIGN.md is the source of truth** — All mechanic behavior, edge cases, and Dev Panel defaults live there. When in doubt, read the spec. Don't invent behavior that isn't there.
+
+---
+
 ## Key Files Quick Reference
 
 | File | Purpose |
@@ -158,3 +198,7 @@ Proactively suggest `/code-review` when a PR is open or code is ready to push. S
 | `CLAUDE.md` | Session startup + repo instructions |
 | `skills/context-updater.md` | Session wrap-up skill |
 | `dashboard/index.html` | Project status dashboard |
+| `work/[game-name]/GAME_DESIGN.md` | Game rules + mechanics |
+| `work/[game-name]/ARCHITECTURE.md` | Tech stack + build order |
+| `work/[game-name]/LORE.md` | Story + world |
+| `work/[game-name]/PHYSICAL_GAME.md` | Physical game translation |
